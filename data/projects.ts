@@ -31,12 +31,14 @@ export const currentProject = {
 // Projects with a demo video come first.
 export const projects: Project[] = [
   {
-    title: "PacketLens",
-    description: "Network observability and performance monitoring tool.",
-    image: `${BASE}/projects/packetlens.jpg`,
-    video: `${BASE}/projects/packetlens.mp4`,
-    tags: ["Go", "Networking"],
-    github: "https://github.com/TaH00R/packetlens",
+    title: "SearchGO",
+    description:
+      "High-performance search engine built from scratch with inverted indexing, BM25 ranking, compressed indexes and concurrent HTTP serving.",
+    image: `${BASE}/projects/searchgo.jpg`,
+    video: `${BASE}/projects/searchgo.mp4`,
+    tags: ["Go", "Information Retrieval"],
+    metrics: "3.3 ms median search over 60k docs · 72k req/s sustained",
+    github: "https://github.com/TaH00R/searchGO",
   },
   {
     title: "Chromatic",
@@ -62,14 +64,12 @@ export const projects: Project[] = [
     youtube: "https://youtu.be/bXYghW_hMoU",
   },
   {
-    title: "SearchGO",
-    description:
-      "High-performance search engine built from scratch with inverted indexing, BM25 ranking, compressed indexes and concurrent HTTP serving.",
-    image: `${BASE}/projects/searchgo.jpg`,
-    video: `${BASE}/projects/searchgo.mp4`,
-    tags: ["Go", "Information Retrieval"],
-    metrics: "3.3 ms median search over 60k docs · 72k req/s sustained",
-    github: "https://github.com/TaH00R/searchGO",
+    title: "PacketLens",
+    description: "Network observability and performance monitoring tool.",
+    image: `${BASE}/projects/packetlens.jpg`,
+    video: `${BASE}/projects/packetlens.mp4`,
+    tags: ["Go", "Networking"],
+    github: "https://github.com/TaH00R/packetlens",
   },
   {
     title: "BreakNet",

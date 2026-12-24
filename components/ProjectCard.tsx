@@ -6,7 +6,12 @@ import clsx from "clsx";
 import { FaGithub, FaPlay, FaYoutube } from "react-icons/fa";
 import { FiExternalLink } from "react-icons/fi";
 import type { Project } from "@/data/projects";
+import StarCount from "./StarCount";
 import VideoDialog from "./VideoDialog";
+
+interface Props extends Project {
+  stars?: number;
+}
 
 export default function ProjectCard({
   title,
@@ -20,7 +25,8 @@ export default function ProjectCard({
   live,
   liveLabel = "Live Demo",
   youtube,
-}: Project) {
+  stars,
+}: Props) {
   const [playing, setPlaying] = useState(false);
 
   const links = [
@@ -125,6 +131,7 @@ export default function ProjectCard({
                   >
                     <Icon />
                     {label}
+                    {href === github && <StarCount count={stars} />}
                   </a>
                 )
             )}

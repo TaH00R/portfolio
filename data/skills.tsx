@@ -13,6 +13,7 @@ import {
   SiNodedotjs,
   SiExpress,
   SiThreedotjs,
+  SiReact,
   SiPostgresql,
   SiRedis,
   SiMongodb,
@@ -77,6 +78,7 @@ export const techStack = [
       { name: "Node.js", icon: SiNodedotjs },
       { name: "Express", icon: SiExpress },
       { name: "Three.js", icon: SiThreedotjs },
+      { name: "React Three Fiber", icon: SiReact },
     ],
   },
 

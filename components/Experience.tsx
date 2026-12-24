@@ -1,3 +1,4 @@
+import type { PullRequest } from "@/lib/github";
 import OpenSourceStats from "./OpenSourceStats";
 
 interface ExperienceItem {
@@ -96,17 +97,13 @@ const education = [
     description:
       "Coursework focused on algorithms, software engineering and systems.",
   },
-
-  {
-    school: "School",
-    degree: "CBSE",
-    duration: "2022 — 2024",
-    description:
-      "PCM with Computer Science.",
-  },
 ];
 
-export default function Experience() {
+interface Props {
+  pullRequests: PullRequest[] | null;
+}
+
+export default function Experience({ pullRequests }: Props) {
   return (
     <section
       id="experience"
@@ -152,7 +149,9 @@ export default function Experience() {
                   </p>
                 )}
 
-                {item.showOpenSourceStats && <OpenSourceStats />}
+                {item.showOpenSourceStats && (
+                  <OpenSourceStats initialPullRequests={pullRequests} />
+                )}
 
                 {item.highlights && (
                   <ul className="mt-3 list-disc space-y-2 pl-4 text-sm leading-6 text-zinc-500 marker:text-zinc-700">

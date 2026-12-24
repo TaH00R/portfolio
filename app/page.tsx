@@ -8,16 +8,25 @@ import Blogs from "@/components/Blogs";
 import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
 import { currentProject } from "@/data/projects";
-import { getLatestCommit } from "@/lib/latestCommit";
+import {
+  getLatestCommit,
+  getMergedPullRequests,
+  getStars,
+} from "@/lib/github";
 
 export default async function Home() {
   // Runs at build time. The deploy workflow provides a token because its
   // shared runners often exceed GitHub's anonymous rate limit.
   const token = process.env.GITHUB_TOKEN;
-  const latestCommit = await getLatestCommit(
-    currentProject.repo,
-    token ? { headers: { Authorization: `Bearer ${token}` } } : undefined
-  );
+  const init = token
+    ? { headers: { Authorization: `Bearer ${token}` } }
+    : undefined;
+
+  const [latestCommit, pullRequests, stars] = await Promise.all([
+    getLatestCommit(currentProject.repo, init),
+    getMergedPullRequests(init),
+    getStars(init),
+  ]);
 
   return (
     <>
@@ -30,13 +39,16 @@ export default async function Home() {
 
         <TechStack />
 
-        <CurrentlyWorkingOn initialCommit={latestCommit} />
+        <CurrentlyWorkingOn
+          initialCommit={latestCommit}
+          initialStars={stars}
+        />
 
-        <Projects />
+        <Projects initialStars={stars} />
 
         <Blogs />
 
-        <Experience />
+        <Experience pullRequests={pullRequests} />
 
         <Footer />
       </main>

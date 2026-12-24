@@ -3,16 +3,25 @@
 import { useEffect, useState } from "react";
 import { FaGithub } from "react-icons/fa";
 import { currentProject } from "@/data/projects";
-import { getLatestCommit, type Commit } from "@/lib/latestCommit";
+import { getLatestCommit, type Commit } from "@/lib/github";
+import { useStars, type Stars } from "@/lib/useStars";
+import StarCount from "./StarCount";
 
 interface Props {
   /** The latest commit when the site was built. */
   initialCommit: Commit | null;
+  /** GitHub stars by repo URL when the site was built. */
+  initialStars: Stars | null;
 }
 
-export default function CurrentlyWorkingOn({ initialCommit }: Props) {
+export default function CurrentlyWorkingOn({
+  initialCommit,
+  initialStars,
+}: Props) {
   const { title, description, tags, metrics, repo } = currentProject;
+  const repoUrl = `https://github.com/${repo}`;
   const [commit, setCommit] = useState(initialCommit);
+  const stars = useStars(initialStars);
 
   // Refreshed in the browser so it stays current between deploys. GitHub
   // rate-limits anonymous requests, so this can fail and keep the initial one.
@@ -88,13 +97,14 @@ export default function CurrentlyWorkingOn({ initialCommit }: Props) {
 
         <div className="pt-6 font-mono text-sm">
           <a
-            href={`https://github.com/${repo}`}
+            href={repoUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-zinc-400 transition hover:text-white"
           >
             <FaGithub />
             GitHub
+            <StarCount count={stars[repoUrl]} />
           </a>
         </div>
       </article>

@@ -2,12 +2,19 @@
 
 import { useRef, useState } from "react";
 import { projects } from "@/data/projects";
+import { useStars, type Stars } from "@/lib/useStars";
 import ProjectCard from "./ProjectCard";
 
 const INITIAL_COUNT = 6;
 
-export default function Projects() {
+interface Props {
+  /** GitHub stars by repo URL when the site was built. */
+  initialStars: Stars | null;
+}
+
+export default function Projects({ initialStars }: Props) {
   const [expanded, setExpanded] = useState(false);
+  const stars = useStars(initialStars);
   const sectionRef = useRef<HTMLElement>(null);
 
   const visibleProjects = expanded
@@ -38,6 +45,7 @@ export default function Projects() {
           <ProjectCard
             key={project.title}
             {...project}
+            stars={project.github ? stars[project.github] : undefined}
           />
         ))}
       </div>
