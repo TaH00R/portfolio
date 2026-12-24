@@ -3,37 +3,25 @@
 import { useEffect, useState } from "react";
 import { FaGithub } from "react-icons/fa";
 import { currentProject } from "@/data/projects";
+import { getLatestCommit, type Commit } from "@/lib/latestCommit";
 
-interface Commit {
-  message: string;
-  url: string;
-  date: string;
+interface Props {
+  /** The latest commit when the site was built. */
+  initialCommit: Commit | null;
 }
 
-export default function CurrentlyWorkingOn() {
+export default function CurrentlyWorkingOn({ initialCommit }: Props) {
   const { title, description, tags, metrics, repo } = currentProject;
-  const [commit, setCommit] = useState<Commit | null>(null);
+  const [commit, setCommit] = useState(initialCommit);
 
-  // Fetched in the browser so it stays current between deploys.
-  // If GitHub is unavailable, the commit line is simply left out.
+  // Refreshed in the browser so it stays current between deploys. GitHub
+  // rate-limits anonymous requests, so this can fail and keep the initial one.
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch(`https://api.github.com/repos/${repo}/commits?per_page=1`, {
-      signal: controller.signal,
-    })
-      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
-      .then(([latest]) =>
-        setCommit({
-          message: latest.commit.message.split("\n")[0],
-          url: latest.html_url,
-          date: new Date(latest.commit.committer.date).toLocaleDateString(
-            "en-US",
-            { month: "short", day: "numeric", year: "numeric" }
-          ),
-        })
-      )
-      .catch(() => {});
+    getLatestCommit(repo, { signal: controller.signal }).then((latest) => {
+      if (latest) setCommit(latest);
+    });
 
     return () => controller.abort();
   }, [repo]);
