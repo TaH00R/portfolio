@@ -26,6 +26,12 @@ export default function Navbar() {
           </li>
 
           <li>
+            <a href="#blogs" className="transition hover:text-white">
+              Blogs
+            </a>
+          </li>
+
+          <li>
             <a href="#experience" className="transition hover:text-white">
               Experience
             </a>

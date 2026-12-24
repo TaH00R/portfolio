@@ -2,7 +2,9 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import GithubActivity from "@/components/GithubActivity";
 import TechStack from "@/components/TechStack";
+import CurrentlyWorkingOn from "@/components/CurrentlyWorkingOn";
 import Projects from "@/components/Projects";
+import Blogs from "@/components/Blogs";
 import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
 
@@ -18,11 +20,15 @@ export default function Home() {
 
         <TechStack />
 
+        <CurrentlyWorkingOn />
+
         <Projects />
+
+        <Blogs />
 
         <Experience />
 
-        <Footer />s
+        <Footer />
       </main>
     </>
   );

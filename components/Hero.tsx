@@ -6,12 +6,24 @@ import {
   FaFileAlt,
 } from "react-icons/fa";
 
+// Evaluated at build time, so this is the date of the latest deploy.
+const lastUpdated = new Date().toLocaleDateString("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
 export default function Hero() {
   return (
     <section
       id="about"
       className="mx-auto max-w-5xl px-6 pt-28"
     >
+      <p className="mb-6 font-mono text-xs text-zinc-500">
+        last updated: {lastUpdated}
+      </p>
+
       <div className="flex items-start gap-8">
 
         {/* Profile Picture */}
@@ -36,13 +48,10 @@ export default function Hero() {
 
           <div className="flex flex-wrap gap-6 font-mono text-sm">
 
-            <a
-              href="#"
-              className="flex items-center gap-2 text-zinc-300 transition hover:text-white"
-            >
+            <span className="flex items-center gap-2 text-zinc-500">
               <FaFileAlt />
-              resume
-            </a>
+              resume (not available rn)
+            </span>
 
             <a
               href="https://github.com/TaH00R"

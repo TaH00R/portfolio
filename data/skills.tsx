@@ -1,38 +1,56 @@
 import {
   SiC,
   SiCplusplus,
-  SiJavascript,
-  SiTypescript,
+  SiGo,
   SiPython,
+  SiTypescript,
+  SiJavascript,
   SiDart,
-  SiFlutter,
-  SiNodedotjs,
-  SiNextdotjs,
-  SiThreedotjs,
-  SiExpress,
   SiSpringboot,
   SiFastapi,
+  SiFlutter,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiExpress,
+  SiThreedotjs,
+  SiPostgresql,
+  SiRedis,
   SiMongodb,
   SiMysql,
   SiSqlite,
   SiFirebase,
-  SiGit,
-  SiGithub,
-  SiLinux,
-  SiTailwindcss,
-  SiPostman,
+  SiPytorch,
+  SiTensorflow,
+  SiOpencv,
   SiNumpy,
   SiPandas,
   SiScikitlearn,
+  SiGit,
+  SiGithub,
+  SiLinux,
+  SiDocker,
+  SiGithubactions,
+  SiNvidia,
+  SiIntellijidea,
+  SiPycharm,
+  SiPostman,
+  SiUv,
+  SiJson,
   SiHtml5,
   SiCss,
-  SiJson,
+  SiTailwindcss,
 } from "react-icons/si";
 
 import { FaJava } from "react-icons/fa6";
 
 import { VscVscode } from "react-icons/vsc";
-import { TbApi } from "react-icons/tb";
+import {
+  TbWorldPin,
+  TbChartHistogram,
+  TbApi,
+  TbPlugConnected,
+  TbNetwork,
+} from "react-icons/tb";
 
 export const techStack = [
   {
@@ -40,34 +58,51 @@ export const techStack = [
     skills: [
       { name: "C", icon: SiC },
       { name: "C++", icon: SiCplusplus },
-      { name: "Java", icon: FaJava },
-      { name: "Dart", icon: SiDart },
+      { name: "Go", icon: SiGo },
       { name: "Python", icon: SiPython },
-      { name: "JavaScript", icon: SiJavascript },
+      { name: "Java", icon: FaJava },
       { name: "TypeScript", icon: SiTypescript },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "Dart", icon: SiDart },
     ],
   },
 
   {
     title: "frameworks",
     skills: [
+      { name: "Spring Boot", icon: SiSpringboot },
+      { name: "FastAPI", icon: SiFastapi },
       { name: "Flutter", icon: SiFlutter },
-      { name: "Three.js", icon: SiThreedotjs },
       { name: "Next.js", icon: SiNextdotjs },
       { name: "Node.js", icon: SiNodedotjs },
       { name: "Express", icon: SiExpress },
-      { name: "Spring Boot", icon: SiSpringboot },
-      { name: "FastAPI", icon: SiFastapi },
+      { name: "Three.js", icon: SiThreedotjs },
     ],
   },
 
   {
     title: "databases",
     skills: [
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "PostGIS", icon: TbWorldPin },
+      { name: "Redis", icon: SiRedis },
       { name: "MongoDB", icon: SiMongodb },
       { name: "MySQL", icon: SiMysql },
       { name: "SQLite", icon: SiSqlite },
       { name: "Firebase", icon: SiFirebase },
+    ],
+  },
+
+  {
+    title: "ml / data",
+    skills: [
+      { name: "PyTorch", icon: SiPytorch },
+      { name: "TensorFlow", icon: SiTensorflow },
+      { name: "OpenCV", icon: SiOpencv },
+      { name: "NumPy", icon: SiNumpy },
+      { name: "Pandas", icon: SiPandas },
+      { name: "Scikit-learn", icon: SiScikitlearn },
+      { name: "Matplotlib", icon: TbChartHistogram },
     ],
   },
 
@@ -77,18 +112,14 @@ export const techStack = [
       { name: "Git", icon: SiGit },
       { name: "GitHub", icon: SiGithub },
       { name: "Linux", icon: SiLinux },
+      { name: "Docker", icon: SiDocker },
+      { name: "GitHub Actions", icon: SiGithubactions },
+      { name: "CUDA", icon: SiNvidia },
       { name: "VS Code", icon: VscVscode },
-      { name: "Tailwind", icon: SiTailwindcss },
+      { name: "IntelliJ IDEA", icon: SiIntellijidea },
+      { name: "PyCharm", icon: SiPycharm },
       { name: "Postman", icon: SiPostman },
-    ],
-  },
-
-  {
-    title: "ml / data",
-    skills: [
-      { name: "NumPy", icon: SiNumpy },
-      { name: "Pandas", icon: SiPandas },
-      { name: "Scikit-learn", icon: SiScikitlearn },
+      { name: "uv", icon: SiUv },
     ],
   },
 
@@ -96,9 +127,12 @@ export const techStack = [
     title: "other",
     skills: [
       { name: "REST APIs", icon: TbApi },
+      { name: "WebSockets", icon: TbPlugConnected },
+      { name: "TCP/IP", icon: TbNetwork },
       { name: "JSON", icon: SiJson },
       { name: "HTML5", icon: SiHtml5 },
       { name: "CSS3", icon: SiCss },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
     ],
   },
 ];

@@ -1,10 +1,81 @@
-const experience = [
+import OpenSourceStats from "./OpenSourceStats";
+
+interface ExperienceItem {
+  role: string;
+  company: string;
+  duration: string;
+  description?: string;
+  showOpenSourceStats?: boolean;
+  highlights?: {
+    text: string;
+    links?: { label: string; href: string }[];
+  }[];
+}
+
+const experience: ExperienceItem[] = [
   {
-    role: " Mavericks - The AI/ML Club Coordinator",
+    role: "Programming Club Coordinator",
+    company: "IIIT Guwahati",
+    duration: "Aug 2026 — Dec 2026",
+    highlights: [
+      {
+        text: "Took sessions on Python, Docker, Redis and PostgreSQL for juniors, with 100+ listeners.",
+      },
+      {
+        text: "Guided juniors and helped them get started with programming.",
+      },
+      {
+        text: "Created the Technical Board's GitHub organization for IIIT Guwahati.",
+        links: [
+          { label: "GitHub", href: "https://github.com/TechnicalBoard-IIITG" },
+        ],
+      },
+      {
+        text: "Built IIITG Index, a webring for IIITG students.",
+        links: [
+          { label: "Website", href: "https://iiitg-index.vercel.app/" },
+        ],
+      },
+      {
+        text: "Built IIITG Solve, a daily problem and contest platform for IIITG (in development).",
+        links: [
+          {
+            label: "GitHub",
+            href: "https://github.com/TechnicalBoard-IIITG/IIITG_Solve",
+          },
+        ],
+      },
+      {
+        text: "Created a hands-on JavaScript and React curriculum for beginners.",
+        links: [
+          {
+            label: "GitHub",
+            href: "https://github.com/TechnicalBoard-IIITG/js-react-curriculum",
+          },
+        ],
+      },
+      {
+        text: "Tech Head for Yuvaan, the cultural fest. Mentored and guided 7 juniors to build its website.",
+        links: [
+          { label: "Website", href: "https://yuvaan.org.in" },
+          {
+            label: "GitHub",
+            href: "https://github.com/TechnicalBoard-IIITG/yuvaan_2k27",
+          },
+        ],
+      },
+      {
+        text: "Core member of the technical team for Entropy, the technical fest.",
+      },
+    ],
+  },
+
+  {
+    role: "Mavericks - The AI/ML Club Coordinator",
     company: "IIIT Guwahati",
     duration: "Jan 2026 — May 2026",
     description:
-      "Organizing technical events, mentoring juniors and helping grow the developer community.",
+      "Organized technical events, mentored juniors and helped grow the developer community.",
   },
 
   {
@@ -13,6 +84,7 @@ const experience = [
     duration: "2025 — Present",
     description:
       "Contributing bug fixes, documentation improvements and feature implementations.",
+    showOpenSourceStats: true,
   },
 ];
 
@@ -26,19 +98,11 @@ const education = [
   },
 
   {
-    school: "Competitive Exam",
-    degree: "JEE Mains",
-    duration: "2025",
-    description:
-      "97%ile in JEE Mains 2025 (AIR ~35k)",
-  },
-
-  {
     school: "School",
     degree: "CBSE",
     duration: "2022 — 2024",
     description:
-      "94% in Class 12th (PCM with CS) and 95% in Class 10th.",
+      "PCM with Computer Science.",
   },
 ];
 
@@ -82,9 +146,34 @@ export default function Experience() {
                   {item.company}
                 </p>
 
-                <p className="mt-3 text-sm leading-6 text-zinc-500">
-                  {item.description}
-                </p>
+                {item.description && (
+                  <p className="mt-3 text-sm leading-6 text-zinc-500">
+                    {item.description}
+                  </p>
+                )}
+
+                {item.showOpenSourceStats && <OpenSourceStats />}
+
+                {item.highlights && (
+                  <ul className="mt-3 list-disc space-y-2 pl-4 text-sm leading-6 text-zinc-500 marker:text-zinc-700">
+                    {item.highlights.map(({ text, links }) => (
+                      <li key={text}>
+                        {text}
+                        {links?.map(({ label, href }) => (
+                          <a
+                            key={href}
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="ml-2 font-mono text-xs text-zinc-300! underline! underline-offset-4 transition hover:text-white!"
+                          >
+                            {label}
+                          </a>
+                        ))}
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
               </div>
             ))}

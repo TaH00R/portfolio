@@ -1,4 +1,13 @@
-import {GitHubCalendar} from "react-github-calendar";
+"use client";
+
+import dynamic from "next/dynamic";
+
+// The calendar's prerendered markup doesn't match its first client render,
+// which causes a hydration error, so it is only rendered in the browser.
+const GitHubCalendar = dynamic(
+  () => import("react-github-calendar").then((mod) => mod.GitHubCalendar),
+  { ssr: false }
+);
 
 export default function GithubActivity() {
   return (
